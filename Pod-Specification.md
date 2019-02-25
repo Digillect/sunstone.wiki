@@ -18,17 +18,11 @@ Corresponds to the `automountServiceAccountToken` field. Boolean (command/variab
 
 ## automount_service_account_token!
 
-Shortcut for `automount_service_account_token true`.
+Shortcut for the `automount_service_account_token = true`.
 
-## image_pull_secrets
+## automount_service_account_token?
 
-Is an Array of Strings, to add new Image Pull Secret reference add an item to that array:
-
-```ruby
-R.deployment :backend do
-  pod_template_spec.image_pull_secrets << 'custom-registry'
-end
-```
+Returns true if `automount_service_account_token` is set to something other than `nil` or `false`
 
 ## container
 
@@ -49,6 +43,32 @@ R.deployment :backend do
       add SECRET_KEY: 'supersecret'
     end
   end
+end
+```
+
+## dns_policy
+
+Corresponds to the `dnsPolicy` field. String (command/variable), not serialized by default.
+
+## enable_service_links
+
+Corresponds to the `enableServiceLinks` field. Boolean (command/variable), not serialized by default.
+
+## enable_service_links!
+
+Shortcut for the `enable_service_links = true`.
+
+## enable_service_links?
+
+Returns `true` if `enable_service_links` set to something other than `nil` or `false`.
+
+## image_pull_secrets
+
+Is an Array of Strings, to add new Image Pull Secret reference add an item to that array:
+
+```ruby
+R.deployment :backend do
+  pod_template_spec.image_pull_secrets << 'custom-registry'
 end
 ```
 
