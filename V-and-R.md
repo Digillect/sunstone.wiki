@@ -109,6 +109,7 @@ R.scope :frontend do
 
     environment do
       use_config_map
+    end
   end
 end
 ```
