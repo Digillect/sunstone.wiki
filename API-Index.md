@@ -3,27 +3,27 @@ DSL for the corresponding Kubernetes resources.
 
 ## General information
 
-* [[Values, Helpers and Components files]]
-* [[V and R]]
-* [[Resource initializers]]
-* [[Resource helpers]]
+- [[Values, Helpers and Components files]]
+- [[General syntax]]
+- [[V and R]]
+- [[Resource initializers]]
+- [[Resource helpers]]
 
 ## Workloads APIs
 
-* [[CronJob]]
-* [[DaemonSet]]
-* [[Deployment]]
-* [[Job]]
-* [[StatefulSet]]
-* [[Pod Template Owners]]
+- [[CronJob]]
+- [[DaemonSet]]
+- [[Deployment]]
+- [[Job]]
+- [[StatefulSet]]
+- [[Pod Template Owners]]
 
 ## Service APIs
 
-* [[Ingress]]
-* [[Service]]
+- [[Ingress]]
+- [[Service]]
 
 ## Config and Storage APIs
 
-* [[ConfigMap]]
-* [[Secret]]
-* [[PersistentVolumeClaim]]
+- [[ConfigMap and Secret]]
+- [[PersistentVolumeClaim]]
