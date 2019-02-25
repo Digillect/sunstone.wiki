@@ -3,8 +3,8 @@ DSL for the corresponding Kubernetes resources.
 
 ## General information
 
-* [[Values, Helper and Component files|Value, Helper and Component files]]
-* __R__ and __V__
+* [[Values, Helpers and Components files|Values, Helpers and Component files]]
+* [[__V__ and __R__|V and R]]
 * Resource initializers
 * Resource helpers
 
