@@ -1,4 +1,4 @@
-Original PodSpec object reference can be found in the [Kubernetes API Reference](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core). Sunstone implementation is as close as possible with the exception of the following fields, that is not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `readinessGates`, `securityContext` and `tolerations`.
+Original PodSpec object reference can be found in the [Kubernetes API Reference](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core). Sunstone implementation is as close as possible with the exception of the following fields, that is not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
 
 ## active_deadline_seconds
 
@@ -46,6 +46,8 @@ R.deployment :backend do
 end
 ```
 
+Refer to the [[Container]] section for the details of the Container implementation.
+
 ## dns_policy
 
 Corresponds to the `dnsPolicy` field. String (command/variable), not serialized by default.
@@ -61,6 +63,18 @@ Shortcut for the `enable_service_links = true`.
 ## enable_service_links?
 
 Returns `true` if `enable_service_links` set to something other than `nil` or `false`.
+
+## host_ipc
+
+Corresponds to the `hostIPC` field. Boolean (command/variable), not serialized by default.
+
+## host_ipc!
+
+Shortcut for the `host_ipc = true`.
+
+## host_ipc?
+
+Returns true if `host_ipc` is set to something other than `nil` or `false`.
 
 ## image_pull_secrets
 
