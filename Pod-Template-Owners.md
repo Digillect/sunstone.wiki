@@ -49,3 +49,7 @@ R.deployment :backend do
   end
 end
 ```
+
+## volumes
+
+Shortcut for the `pod_template.spec.volumes`, used to add volumes to the PodTemplate.
