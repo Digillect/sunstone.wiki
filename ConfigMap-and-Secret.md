@@ -14,7 +14,7 @@ R.secret :frontend do
 end
 ```
 
-## Setting values
+## Setting values with `set`
 
 To set an individual value or group of values, the `set` method should be used. `set` method receives a Hash of keys and values to be set:
 
@@ -26,7 +26,7 @@ R.config_map :database do
 end
 ```
 
-## Importing file content
+## Importing file content with `file`
 
 To import the content of the file into the ConfigMap or Secret the `file` method should be used. `file` method receives a Hash, where keys are the respective keys of the ConfigMap or Secret, and values are the paths to the files to be imported. Paths can be constants or results of method calls to automate import:
 
