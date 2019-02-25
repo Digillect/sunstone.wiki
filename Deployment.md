@@ -1,4 +1,4 @@
-Deployment is a [[Pod Template Owner]], so all methods, like `pod_template` and `container` are available.
+Deployment is one of the [[Pod Template Owners]], so all methods, like `pod_template` and `container` are available.
 
 ## Instantiation
 
