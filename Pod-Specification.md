@@ -2,7 +2,7 @@ Original PodSpec object reference can be found in the [Kubernetes API Reference]
 
 ## active_deadline_seconds
 
-Corresponds to the `activeDeadlineSeconds` field. Can be used as a variable and as a command.
+Corresponds to the `activeDeadlineSeconds` field. Integer (command/variable), not serialized by default.
 
 ```ruby
 R.deployment :backend do
@@ -11,6 +11,14 @@ R.deployment :backend do
   end
 end
 ```
+
+## automount_service_account_token
+
+Corresponds to the `automountServiceAccountToken` field. Boolean (command/variable), not serialized by default.
+
+## automount_service_account_token!
+
+Shortcut for `automount_service_account_token true`.
 
 ## image_pull_secrets
 
