@@ -1,6 +1,16 @@
-## PodSpec fields
+Original PodSpec object reference can be found in the [Kubernetes API Reference](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core). Sunstone implementation is as close as possible with the exception of the following fields, that is not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `readinessGates`, `securityContext` and `tolerations`.
 
-Fields are accessible under the same names like in Kubernetes API, but in underscored notation, so instead of `activeDeadlineSeconds` field is named `active_deadline_seconds` to honor the Ruby naming styleguide.
+## active_deadline_seconds
+
+Corresponds to the `activeDeadlineSeconds` field. Can be used as a variable and as a command.
+
+```ruby
+R.deployment :backend do
+  pod_template_spec do
+    active_deadline_seconds 15
+  end
+end
+```
 
 ## image_pull_secrets
 
