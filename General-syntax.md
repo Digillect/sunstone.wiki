@@ -34,3 +34,21 @@ end
 ```
 
 is the call to the `config_map` method of `R`, with one argument `:test` and a block, that will be executed as a part of `config_map` method flow.
+
+## Resource Properties
+
+Every property has a method named after it. It's behavior depends on whether this property is read-only or read-write.
+
+For read-only properties calling this method will return property value. If the property is read-write then passing a value to this method will assign this value to the property, but, what is more interesting, block (or command) version of the method can be used to execute the piece of code in the context of the property. This is widely used to change the context in declarations:
+
+```ruby
+R.deployment :frontend do
+  # Current context is Deployment
+  container do
+    # Now we are in the context of the 'main' container of deployment 'frontend'
+    image 'frontend' # Set value 'frontend' to property 'image'
+  end
+end
+```
+
+For the Boolean properties methods with exclamation mark and question mark are also defined. `property!` method sets the value of `property` to `true`, and `property?` method returns `true` if property value is other than `nil` or `false`.
