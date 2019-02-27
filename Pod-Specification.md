@@ -22,12 +22,25 @@ Original PodSpec object reference can be found in the [Kubernetes API Reference]
 | share_process_namespace | shareProcessNamespace | Boolean | No |
 | subdomain | subdomain | String | No |
 | termination_grace_period_seconds | terminationGracePeriodSeconds | Integer | No |
-| image_pull_secrets | imagePullSecrets | Array of Strings | Yes |
+| image_pull_secrets | imagePullSecrets | Array of LocalObjectReference | Yes |
 | containers | containers | Array of Containers | Yes |
 | init_containers | initContainers | Array of Containers | Yes |
 | volumes | volumes | Array of Volumes | Yes |
 
+## Notes
+
+### image_pull_secrets
+
+To add a reference to the secret named `image-pull-secret` use `add` method of `image_pull_secrets` propery:
+
+```ruby
+R.deployment :frontend do
+  pod_template_spec.image_pull_secrets.add 'image-pull-secret'
+end
+```
+
 ## Helpers
+
 ### container
 
 Used to access named container in PodTemplate. If the name is not specified, the default name `main` is implied. Can be used as an accessor or a block context:
