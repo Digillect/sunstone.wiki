@@ -32,3 +32,30 @@ end
 In addition to the getter (`object.property`) and setter (`object.property = <value>`) methods Boolean properties define two more: question mark and exclamation sign methods.
 
 Question mark method (`object.property?`) returns `true` if property value is other than `nil` or `false`. Exclamation sign method (`object.property!`) sets property value to `true`.
+
+## Arrays
+
+Array properties are read-only - you can not assign new array to those properties - but you can modify content of that arrays using helper methods or `push` or `<<` methods. For example, to specify container command you can either use `command` helper of `<<` method:
+
+```ruby
+R.deployment :frontend do
+  init_container 'check-backend' do
+    image 'busybox'
+    image_pull_policy :IfNotPresent
+    
+    command 'sh', '-c', 'ping -c 1 backend'
+  end
+end
+
+R.deployment :frontend do
+  init_container 'check-backend' do
+    image 'busybox', :IfNotPresent
+
+    command << 'sh'
+    command << '-c'
+    command << 'ping -c 1 backend'
+  end
+end
+```
+
+The latter one is a little bit ugly, but still can be used in some situations.
