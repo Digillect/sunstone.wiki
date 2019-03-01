@@ -8,7 +8,7 @@ DSL for the corresponding Kubernetes resources.
 - [[V and R]]
 - [[Resource initializers]]
 - [[Resource helpers]]
-- [[Kubernetes Object Metadata|KubernetesObjectMetadata]]
+- [[Kubernetes Object Metadata|Kubernetes Object Metadata]]
 
 ## Workloads APIs
 
