@@ -2,30 +2,30 @@ Original PodSpec object reference can be found in the [Kubernetes API Reference]
 
 ## Regular properties
 
-| Property | Kubernetes property | Type | Readonly |
-|------------|-----------------------|--------|---------|
-| active_deadline_seconds | activeDeadlineSeconds | Integer | No |
-| automount_service_account_token | automountServiceAccountToken | Boolean | No |
-| dns_policy | dnsPolicy | String | No |
-| enable_service_links | enableServiceLinks | Boolean | No |
-| host_ipc | hostIPC | Boolean | No |
-| host_network | hostNetwork | Boolean | No |
-| host_pid | hostPID | Boolean | No |
-| hostname | hostname | String | No |
-| node_name | nodeName | String | No |
-| priority | priority | Integer | No |
-| priority_class_name | priorityClassName | String | No |
-| restart_policy | restartPolicy | String | No |
-| runtime_class_name | runtimeClassName | String | No |
-| scheduler_name | schedulerName | String | No |
-| service_account_name | serviceAccountName | String | No |
-| share_process_namespace | shareProcessNamespace | Boolean | No |
-| subdomain | subdomain | String | No |
-| termination_grace_period_seconds | terminationGracePeriodSeconds | Integer | No |
-| image_pull_secrets | imagePullSecrets | Array of LocalObjectReference | Yes |
-| containers | containers | Array of Containers | Yes |
-| init_containers | initContainers | Array of Containers | Yes |
-| volumes | volumes | Array of Volumes | Yes |
+| Property | Kubernetes property | Type |
+|------------|-----------------------|--------|
+| active_deadline_seconds | activeDeadlineSeconds | Integer |
+| automount_service_account_token | automountServiceAccountToken | Boolean |
+| dns_policy | dnsPolicy | String |
+| enable_service_links | enableServiceLinks | Boolean |
+| host_ipc | hostIPC | Boolean |
+| host_network | hostNetwork | Boolean |
+| host_pid | hostPID | Boolean |
+| hostname | hostname | String |
+| node_name | nodeName | String |
+| priority | priority | Integer |
+| priority_class_name | priorityClassName | String |
+| restart_policy | restartPolicy | String |
+| runtime_class_name | runtimeClassName | String |
+| scheduler_name | schedulerName | String |
+| service_account_name | serviceAccountName | String |
+| share_process_namespace | shareProcessNamespace | Boolean |
+| subdomain | subdomain | String |
+| termination_grace_period_seconds | terminationGracePeriodSeconds | Integer |
+| image_pull_secrets | imagePullSecrets | Array of LocalObjectReference |
+| containers | containers | Array of Containers |
+| init_containers | initContainers | Array of Containers |
+| volumes | volumes | Array of Volumes |
 
 ## Notes
 
