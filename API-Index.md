@@ -15,6 +15,7 @@ DSL for the corresponding Kubernetes resources.
 ## Pods Specifications and Pod Template Owners
 
 - [[Pod Specification]]
+- [[Pod Template Specification|PodTemplateSpec]]
 - [[Pod Template Owners]]
 
 ## Workloads APIs
