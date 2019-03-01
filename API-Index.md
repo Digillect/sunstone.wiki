@@ -6,6 +6,7 @@ DSL for the corresponding Kubernetes resources.
 - [[Values, Helpers and Components files]]
 - [[General syntax]]
 - [[V and R]]
+- [[Declaring resources]]
 - [[Resource initializers]]
 - [[Resource helpers]]
 - [[Scopes]]
