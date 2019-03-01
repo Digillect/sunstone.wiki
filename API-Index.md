@@ -12,6 +12,11 @@ DSL for the corresponding Kubernetes resources.
 - [[Scopes]]
 - [[Kubernetes Object Metadata]]
 
+## Pods Specifications and Pod Template Owners
+
+- [[Pod Specification|PodSpec]]
+- [[Pod Template Owners]]
+
 ## Workloads APIs
 
 - [[CronJob]]
@@ -19,7 +24,6 @@ DSL for the corresponding Kubernetes resources.
 - [[Deployment]]
 - [[Job]]
 - [[StatefulSet]]
-- [[Pod Template Owners]]
 
 ## Service APIs
 
