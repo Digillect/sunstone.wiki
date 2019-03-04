@@ -1,6 +1,10 @@
-Original PodSpec object reference can be found in the [Kubernetes API Reference](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core). Sunstone implementation is as close as possible with the exception of the following fields, that is not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+## Notes
 
-## Regular properties
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+
+## PodSpec
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core)
 
 | Property | Kubernetes property | Type |
 |------------|-----------------------|--------|
@@ -27,8 +31,6 @@ Original PodSpec object reference can be found in the [Kubernetes API Reference]
 | init_containers | initContainers | Array of Containers |
 | volumes | volumes | Array of Volumes |
 
-## Notes
-
 ### image_pull_secrets
 
 This property receives a list of resource names in its command form. For example, to add a reference to the secret named `image-pull-secret` use the following code:
@@ -40,8 +42,6 @@ end
 ```
 
 There is also an `image_pull_secret` alias of `image_pull_secrets`, solely for aesthetic purposes when you add a single secret.
-
-## Helpers
 
 ### container
 

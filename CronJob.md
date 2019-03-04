@@ -1,4 +1,4 @@
-Normally, the CronJob declaration looks like that:
+## Quick Start
 
 ```ruby
 R.cron_job 'logs-cleaner' do
@@ -9,10 +9,12 @@ R.cron_job 'logs-cleaner' do
   pod_template_spec.restart_policy :Never
 
   container do
-    # Setup main container    
+    # Setup main container
   end
 end
 ```
+
+CronJob is one of the [[Pod Template Owners]], so all methods, like `pod_template` and `container` are available.
 
 ### Default restart policy
 
@@ -20,8 +22,11 @@ By default, Pod's `restart_policy` is `Always`, but this value is invalid for Cr
 
 ## CronJob
 
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#cronjob-v1beta1-batch)
+
 | Sunstone property | Kubernetes property | Type |
 | --- | --- | --- |
+| metadata | metadata | [[Kubernetes Object Metadata]] |
 | spec | spec | [CronJobSpec](#CronJobSpec) |
 
 ### schedule
@@ -30,7 +35,7 @@ A shortcut to `spec.schedule`, used to specify a run schedule in the Cron format
 
 ## CronJobSpec
 
-<a name="CronJobSpec"></a>
+<a name="CronJobSpec"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#cronjobspec-v1beta1-batch)
 
 | Sunstone property | Kubernetes property | Type |
 | --- | --- | --- |
@@ -42,23 +47,10 @@ A shortcut to `spec.schedule`, used to specify a run schedule in the Cron format
 | suspend | suspend | Boolean |
 
 ## JobTemplateSpec
-<a name="JobTemplateSpec"></a>
+
+<a name="JobTemplateSpec"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#jobtemplatespec-v1beta1-batch)
 
 | Sunstone property | Kubernetes property | Type |
 | --- | --- | --- |
 | metadata | metadata | [[Kubernetes Object Metadata]] |
-| spec | spec | [JobSpec](#JobSpec) |
-
-## JobSpec
-<a name="JobSpec"></a>
-
-| Sunstone property | Kubernetes property | Type |
-| --- | --- | --- |
-| active_deadline_seconds | activeDeadlineSeconds | Integer |
-| backoff_limit | backoffLimit | Integer |
-| completions | completions | Integer |
-| manual_selector | manualSelector | Boolean |
-| parallelism | parallelism | Integer |
-| selector | selector | [[LabelSelector]] |
-| template | template | [[PodTemplateSpec]] |
-| ttl_seconds_after_finished | ttlSecondsAfterFinished | Integer |
+| spec | spec | [[JobSpec]] |

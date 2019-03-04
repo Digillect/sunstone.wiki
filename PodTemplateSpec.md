@@ -1,9 +1,10 @@
-*PodTemplateSpec* is a template for the Pods, that will be created by different kinds of controllers, such as [[Deployments|Deployment]], [[CronJobs|CronJob]], [[DaemonSets|DaemonSet]] and others. It has two properties to configure metadata and behavior of the Pod.
+PodTemplateSpec is used by [[Deployments|Deployment]], [[CronJobs|CronJob]], [[DaemonSets|DaemonSet]] and other [[Pod Template Owners]].
 
-## metadata
+## PodTemplateSpec
 
-Used to manipulate labels, annotations and other metadata of the future Pod. See [[Kubernetes Object Metadata] for details.
- 
-## spec
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podtemplatespec-v1-core)
 
-Used to set up containers, volumes and other aspects of the Pod. See [[Pod Specification]] for details.
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| metadata | metadata | [[Kubernetes Object Metadata]] |
+| spec | spec | [[PodSpec]] |

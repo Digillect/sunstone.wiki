@@ -1,47 +1,57 @@
-All resources, creatable by resource factories of `R`, such as Deployments, ConfigMaps and other has `metadata` property of type `KubernetesObjectMetadata`, corresponding to `metadata` object in Kubernetes Resource Manifest. The following properties/methods are provided to manipulate metadata:
+## KubernetesObjectMetadata
 
-## name
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#objectmeta-v1-meta)
 
-This property holds the name of the resource for creatable resources and is empty for other resources. Although this property is read-only it is useful in scripts and resource initializers to reference the target resource name.
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| annotations | annotations | String key to String value map |
+| finalizers | finalizers | Array of String |
+| labels | labels | String key to String value map |
+| name | name | String |
+| namespace | namespace | String |
 
-## namespace
+### labels
 
-Allows you to set the target namespace for the object.
-
-## labels
-
-Contains Map (Hash) of string keys and values. You can add labels with the Hash object methods or use helpers:
+Manipulates the `labels` map:
 
 ```ruby
 R.deployment :frontend do
-  # Integer 42 will be converted to string '42'
-  metadata.labels['answer'] = 42
+  metadata do
+    # Add single label with key 'color' and value 'blue'
+    label color: 'blue'
 
-  # Add single label with key 'color' and value 'blue'
-  add_label color: 'blue'
-
-  # Add two labels in one call
-  add_labels feature: :frontend,
-             component: :site
+    # Add two labels in one call
+    labels feature: :frontend,
+          component: :site
+  end
 end
 ```
 
-`add_labels` and `add_label` are synonyms and any form can be used.
+### annotations
 
-## annotations
-
-You can manipulate annotations the same way the labels can be manipulated. There are two helpers, `add_annotation` and `add_annotations`, the same like `add_label` and `add_labels`.
-
-## finalizers
-
-A string array that is used to prevent objects from being deleted without previously taking care of them. Since it is array, you can call `push`, `<<` or `concat` methods or use `add_finalizer` helper:
+Manipulates the `annotations` map:
 
 ```ruby
 R.deployment :frontend do
-  metadata.finalizers << 'finalizer-string'
+  # Add single annotation with key 'color' and value 'blue'
+  metadata.annotation 'prometheus.io/scrape': 'true'
+
+  # Add two labels in one call
+  metadata.annotations 'services.example.org/red-blue': :red,
+                       'services.example.org/weight': 100
+end
+```
+
+### finalizers
+
+Manipulates the `finalizers` array:
+
+```ruby
+R.deployment :frontend do
+  metadata.finalizers 'finalizer-one', 'finalizer-two'
 
   metadata do
-    add_finalizer 'another-finalizer'
+    finalizer 'another-finalizer'
   end
 end
 ```

@@ -1,3 +1,5 @@
+# Sunstone API Index
+
 Just like a Kubernetes API Reference, Sunstone API Reference is divided into sections that describe
 DSL for the corresponding Kubernetes resources.
 
@@ -14,7 +16,7 @@ DSL for the corresponding Kubernetes resources.
 
 ## Pods Specifications and Pod Template Owners
 
-- [[Pod Specification]]
+- [[Pod Specification|PodSpec]]
 - [[Pod Template Specification|PodTemplateSpec]]
 - [[Pod Template Owners]]
 
@@ -33,5 +35,11 @@ DSL for the corresponding Kubernetes resources.
 
 ## Config and Storage APIs
 
-- [[ConfigMap and Secret]]
+- [[ConfigMap]]
+- [[Secret]]
 - [[PersistentVolumeClaim]]
+
+## Miscellaneous
+
+- [[LabelSelector]]
+- [[JobSpec]]

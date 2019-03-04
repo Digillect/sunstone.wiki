@@ -1,4 +1,4 @@
-Jobs are declared with `job` resource factory:
+## Quick Start
 
 ```ruby
 R.job 'setup-environment' do
@@ -6,10 +6,12 @@ R.job 'setup-environment' do
   pod_template_spec.restart_policy :Never
 
   container do
-    # Setup main container    
+    # Setup main container
   end
 end
 ```
+
+Job is one of the [[Pod Template Owners]], so all methods, like `pod_template` and `container` are available.
 
 ### Default restart policy
 
@@ -17,20 +19,9 @@ By default, Pod's `restart_policy` is `Always`, but this value is invalid for Jo
 
 ## Job
 
-| Sunstone property | Kubernetes property | Type |
-| --- | --- | --- |
-| spec | spec | [JobSpec](#JobSpec) |
-
-## JobSpec
-<a name="JobSpec"></a>
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#job-v1-batch)
 
 | Sunstone property | Kubernetes property | Type |
 | --- | --- | --- |
-| active_deadline_seconds | activeDeadlineSeconds | Integer |
-| backoff_limit | backoffLimit | Integer |
-| completions | completions | Integer |
-| manual_selector | manualSelector | Boolean |
-| parallelism | parallelism | Integer |
-| selector | selector | [[LabelSelector]] |
-| template | template | [[PodTemplateSpec]] |
-| ttl_seconds_after_finished | ttlSecondsAfterFinished | Integer |
+| metadata | metadata | [[Kubernetes Object Metadata]] |
+| spec | spec | [[JobSpec]] |

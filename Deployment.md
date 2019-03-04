@@ -1,14 +1,33 @@
-Deployment is one of the [[Pod Template Owners]], so all methods, like `pod_template` and `container` are available.
-
-## Instantiation
+## Quick Start
 
 ```ruby
 R.deployment :backend do
-  # Define deployment
+  # Specify number of replicas
+  replicas 2
+
+  # Specify labels
+  match_labels feature: :main, component: :backend
+
+  container do
+    # Define main container
+  end
 end
 ```
 
-## Specifying the number of replicas
+Deployment is one of the [[Pod Template Owners]], so all methods, like `pod_template` and `container` are available.
+
+## Deployment
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#deployment-v1-apps)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| metadata | metadata | [[Kubernetes Object Metadata]] |
+| spec | spec | [DeploymentSpec](#DeploymentSpec) |
+
+## replicas
+
+Shortcut to `spec.replicas`, used to specify desired number of Pod replicas:
 
 ```ruby
 R.deployment :backend do
@@ -16,9 +35,9 @@ R.deployment :backend do
 end
 ```
 
-## Specifying labels for PodTemplate and Selector
+## match_labels
 
-To tell Deployment how to find it's Pods labels are set to Pod and the same labels (or match expressions) are specified in Deployment selector (`.spec.selector`). To set them in one step `match_labels` method is defined:
+Used to tell Deployment how to find its Pods. Labels are specified in the Pod template and the same labels (or match expressions) are specified in the Deployment selector (`.spec.selector`):
 
 ```ruby
 R.deployment :backend do
@@ -26,7 +45,7 @@ R.deployment :backend do
 end
 ```
 
-That will generate the following YAML:
+The code above will generate the following YAML:
 
 ```yaml
 apiVersion: apps/v1
@@ -44,3 +63,18 @@ spec:
       component: backend
 ...
 ```
+
+## DeploymentSpec
+
+<a name="DeploymentSpec"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#deploymentspec-v1-apps)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| min_ready_seconds | minReadySeconds | Integer |
+| paused | paused | Boolean |
+| progress_deadline_seconds | progressDeadlineSeconds | Integer |
+| replicas | replicas | Integer |
+| revision_history_limit | revisionHistoryLimit | Integer |
+| selector | selector | [[LabelSelector]] |
+| strategy | strategy | [DeploymentStrategy](#DeploymentStrategy) |
+| template | template | [[PodTemplateSpec]] |
