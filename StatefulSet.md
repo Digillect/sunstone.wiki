@@ -1,5 +1,3 @@
-## Declaration
-
 ```ruby
 R.stateful_set :database do
   container do
@@ -21,3 +19,25 @@ R.stateful_set :database do
   end
 end
 ```
+
+## StatefulSet
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| spec | spec | [StatefulSetSpec](#StatefulSetSpec)
+
+### volume_claim
+
+Declares a volume claim with the specified name and uses supplied block to configure newly declared volume claim:
+
+```ruby
+R.stateful_set :database do
+  volume_claim :data do
+    # Configure claim here
+  end
+end
+```
+
+## StatefulSetSpec
+
+<a id="StatefulSetSpec"></a>
