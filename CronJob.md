@@ -5,14 +5,18 @@ R.cron_job 'logs-cleaner' do
   # Run midnight UTC every single day
   schedule '0 0 * * *'
 
-  # You have to specify restart policy!
-  pod_template_spec.restart_policy :OnFailure
+  # Default restart policy is :OnFailure, see below
+  pod_template_spec.restart_policy :Never
 
   container do
     # Setup main container    
   end
 end
 ```
+
+### Default restart policy
+
+By default, Pod's `restart_policy` is `Always`, but this value is invalid for CronJobs and leads to the error when creating the CronJob. To simplify development, in Sunstone default value for restart policy is `OnFailure`, so if you don't want the CronJob to be restarted in case of failure don't' forget to set the value to `Never`.
 
 ## CronJob
 
