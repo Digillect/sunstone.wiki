@@ -31,13 +31,15 @@ Original PodSpec object reference can be found in the [Kubernetes API Reference]
 
 ### image_pull_secrets
 
-To add a reference to the secret named `image-pull-secret` use `add` method of `image_pull_secrets` propery:
+This property receives a list of resource names in its command form. For example, to add a reference to the secret named `image-pull-secret` use the following code:
 
 ```ruby
 R.deployment :frontend do
-  pod_template_spec.image_pull_secrets.add 'image-pull-secret'
+  pod_template_spec.image_pull_secrets 'image-pull-secret'
 end
 ```
+
+There is also an `image_pull_secret` alias of `image_pull_secrets`, solely for aesthetic purposes when you add a single secret.
 
 ## Helpers
 
