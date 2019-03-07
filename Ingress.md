@@ -2,11 +2,12 @@
 
 ```ruby
 R.ingress :frontend do
+  add_tls :frontend, 'www.example.org'
   add_rule 'www.example.org'
 end
 ```
 
-This adds an Ingress with the host name `www.example.org` pointing to the Service `frontend` serving port 80.
+This adds an Ingress with the host name `www.example.org` pointing to the Service `frontend` and secures it with TLS information from Secret 'frontend'.
 
 ## Ingress
 
@@ -34,6 +35,16 @@ R.ingress :frontend do
 end
 ```
 
+### add_tls
+
+Configures Ingress to use TLS when accessing specified hosts:
+
+```ruby
+R.ingress :frontend do
+  add_tls :frontend, 'www.example.org', 'example.org'
+end
+```
+ 
 ## IngressSpec
 
 <a name="IngressSpec"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#ingressspec-v1beta1-extensions)
