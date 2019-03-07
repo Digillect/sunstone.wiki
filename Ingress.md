@@ -3,11 +3,12 @@
 ```ruby
 R.ingress :frontend do
   add_tls :frontend, 'www.example.org'
+
   add_rule 'www.example.org'
 end
 ```
 
-This adds an Ingress with the host name `www.example.org` pointing to the Service `frontend` and secures it with TLS information from Secret 'frontend'.
+This adds an Ingress with the host name `www.example.org` pointing to the Service `frontend` and secures it with TLS information from Secret `frontend`.
 
 ## Ingress
 
