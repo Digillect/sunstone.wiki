@@ -39,23 +39,33 @@ Adds specified sets of labels to `spec.selector`:
 
 ```ruby
 R.persistent_volume_claim :storage do
-  access_mode :ReadWriteMany
+  match_labels speed: :fast, region: :west
 end
 ```
 
 ### storage_class_name
 
-Shortcut to set `spec.storage_class_name`:
+Shortcut to `spec.storage_class_name`:
 
 ```ruby
 R.persistent_volume_claim :storage do
-  match_labels speed: :fast, region: :west
+  storage_class_name :ssd
 end
 ```
 
-### storage_requests
+### storage_limit
 
-Shortcut to set `spec.storage_request`:
+Shortcut to [`spec.storage_limit`](#PersistentVolumeClaimSpec.storage_limit):
+
+```ruby
+R.persistent_volume_claim :storage do
+  storage_limit '8Gi'
+end
+```
+
+### storage_request
+
+Shortcut to [`spec.storage_request`](#PersistentVolumeClaimSpec.storage_request):
 
 ```ruby
 R.persistent_volume_claim :storage do
@@ -67,3 +77,34 @@ end
 
 <a name="#PersistentVolumeClaimSpec"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#persistentvolumeclaimspec-v1-core)
 
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| access_modes | accessModes | Array of String |
+| data_source | dataSource | [TypedLocalObjectReference](#TypedLocalObjectReference) |
+| selector | selector | [[LabelSelector]] |
+| storage_class_name | storageClassName | String |
+| resources | resources | [[ResourceRequirements]] |
+| volume_mode | volumeMode | String |
+| volume_name | volumeName | String |
+
+### storage_limit
+<a name="PersistentVolumeClaimSpec.storage_limit"></a>
+
+Sets the value of `resources.limit.storage`:
+
+```ruby
+R.persistent_volume_claim :database do
+  spec.storage_limit '8Gi'
+end
+```
+
+### storage_request
+<a name="PersistentVolumeClaimSpec.storage_request"></a>
+
+Sets the value of `resources.request.storage`:
+
+```ruby
+R.persistent_volume_claim :database do
+  spec.storage_request '2Gi'
+end
+```
