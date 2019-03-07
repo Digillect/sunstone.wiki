@@ -38,8 +38,3 @@ DSL for the corresponding Kubernetes resources.
 - [[ConfigMap]]
 - [[Secret]]
 - [[PersistentVolumeClaim]]
-
-## Miscellaneous
-
-- [[LabelSelector]]
-- [[JobSpec]]
