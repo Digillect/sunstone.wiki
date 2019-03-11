@@ -14,11 +14,10 @@ DSL for the corresponding Kubernetes resources.
 - [[Scopes]]
 - [[Kubernetes Object Metadata]]
 
-## Pods Specifications and Pod Template Owners
+## Pods Template Owners and Pod Specifications
 
-- [[Pod Specification|PodSpec]]
-- [[Pod Template Specification|PodTemplateSpec]]
 - [[Pod Template Owners]]
+- [[Pod Specification|PodSpec]]
 
 ## Workloads APIs
 
