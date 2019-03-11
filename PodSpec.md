@@ -1,6 +1,6 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `readinessGates`, `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `securityContext` and `tolerations`.
 
 ## PodSpec
 
@@ -23,6 +23,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | node_selector | nodeSelector | Hash |
 | priority | priority | Integer |
 | priority_class_name | priorityClassName | String |
+| readiness_gates | readinessGates | Array of [PodReadinessGate](#PodReadinessGate) |
 | restart_policy | restartPolicy | String |
 | runtime_class_name | runtimeClassName | String |
 | scheduler_name | schedulerName | String |
@@ -110,6 +111,20 @@ end
 ```
 
 While subsequent calls to `node_selector` helper will add (or overwrite) corresponding key-value pairs, calling `node_selector!` will **replace** existing set of labels.
+
+### readiness_gates
+
+Helper to add specified readiness condition types to the `readiness_gates` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec do
+    readiness_gates :Ready, :Mounted
+  end
+end
+```
+
+For the aesthetic purposes an alias `readiness_gate` is provided.
 
 ### volumes
 
@@ -200,3 +215,11 @@ end
 |---|---|---|
 | host_names | hostnames | Array of String |
 | ip | ip | String |
+
+## PodReadinessGate
+
+<a name="PodReadinessGate"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podreadinessgate-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| condition_type | conditionType | String |
