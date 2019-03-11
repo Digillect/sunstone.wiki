@@ -187,7 +187,64 @@ R.deployment :backend do
   container :sidecar do
     environment do
       # Reference resource field from the main container with the divisor 1m
-      add_resource_field :KUBERNETES_CPU_REQUESTS, 'requests.cpu', container_name: :main, divisor: '1m'
+      add_resource_field :KUBERNETES_CPU_REQUESTS, 'requests.cpu',
+                         container_name: :main, divisor: '1m'
+    end
+  end
+end
+```
+
+#### use_config_map
+
+Adds a reference to the specified ConfigMap to the `env_from` array:
+
+```ruby
+R.scope :backend do
+  R.config_map do
+    set DEBUG: 'true'
+  end
+
+  R.deployment do
+    container do
+      environment do
+        # Reference 'backend' ConfigMap
+        use_config_map :backend
+
+        # Reference ConfigMap with the same name as the current scope
+        use_config_map
+
+        # Reference 'diagnostics' ConfigMap, prefix all keys with 'DIAGNOSTICS_' and
+        # do not fail, if that ConfigMap is doesn't exists
+        use_config_map :diagnostics, optional: true, prefix: 'DIAGNOSTICS_'
+      end
+    end
+  end
+end
+```
+
+#### use_secret
+
+Adds a reference to the specified Secret to the `env_from` array:
+
+```ruby
+R.scope :backend do
+  R.secret do
+    set ROOT_PASSWORD: 'supersecret'
+  end
+
+  R.deployment do
+    container do
+      environment do
+        # Reference 'backend' Secret
+        use_secret :backend
+
+        # Reference Secret with the same name as the current scope
+        use_secret
+
+        # Reference 's3' Secret, prefix all keys with 'S3_' and
+        # do not fail, if that Secret is doesn't exists
+        use_secret :s3, optional: true, prefix: 'S3_'
+      end
     end
   end
 end
