@@ -10,7 +10,7 @@ R.deployment :backend do
 end
 ```
 
-However, usually, you'll need to access `.spec` field of PodTemplate and perform a number of actions related to that field, so Pod Template Owners provide `pod_template_spec` helper.
+However, usually, you'll need to access `.spec` field of PodTemplate and perform a number of actions related to that field, so Pod Template Owners provide `pod_spec` helper.
 
 ## pod_spec
 
