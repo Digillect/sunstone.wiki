@@ -150,3 +150,124 @@ Helper `gt` has an alias `greater_than` for aesthetic purposes.
 | key | key | String |
 | operator | operator | String |
 | values | values | Array of String |
+
+## NodeSelector
+
+<a name="NodeSelector"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#nodeselector-v1-core)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| node_selector_terms | nodeSelectorTerms | Array of [NodeSelectorTerm](#NodeSelectorTerm) |
+
+### add_term
+
+Helper to add and initialize term to the `node_selector_terms` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.node_affinity.required.add_term do
+    preference.match_expressions.exists 'backend-log-collector'
+  end
+end
+```
+
+## PodAffinity
+
+<a name="PodAffinity"><a/>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podaffinity-v1-core)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| preferred | preferredDuringSchedulingIgnoredDuringExecution | Array of [WeightedPodAffinityTerm](#WeightedPodAffinityTerm) |
+| required | requiredDuringSchedulingIgnoredDuringExecution | Array of [PodAffinityTerm](#PodAffinityTerm) |
+
+### add_preferred_term
+
+Helper to create, initialize and add an item to the `preferred` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.pod_affinity.add_preferred_term do
+    # Initialize newly created item
+  end
+end
+```
+
+### add_required_term
+
+Helper to create, initialize and add an item to the `required` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.pod_affinity.add_required_term do
+    # Initialize newly created item
+  end
+end
+```
+
+## WeightedPodAffinityTerm
+
+<a name="WeightedPodAffinityTerm"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#weightedpodaffinityterm-v1-core)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| pod_affinity_term | podAffinityTerm | [PodAffinityTerm](#PodAffinityTerm) |
+| weight | weight | Integer |
+
+## PodAffinityTerm
+
+<a name="PodAffinityTerm"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podaffinityterm-v1-core)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| label_selector | labelSelector | [[LabelSelector]] |
+| namespaces | namespaces | Array of String |
+| topology_key | topologyKey | String |
+
+### namespaces
+
+Without arguments `namespaces` helper returns current list of namespaces. If one or more values is passed to the helper they are added to the list of namespaces:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.pod_affinity.add_required_term do
+    pod_affinity_term do
+      namespaces 'master', 'production'
+    end
+  end
+end
+```
+
+For aesthetic purposes an alias `namespace` is provided.
+
+## PodAntiAffinity
+
+<a name="PodAntiAffinity"><a/>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podantiaffinity-v1-core)
+
+| Sunstone property | Kubernetes property | Type |
+| --- | --- | --- |
+| preferred | preferredDuringSchedulingIgnoredDuringExecution | Array of [WeightedPodAffinityTerm](#WeightedPodAffinityTerm) |
+| required | requiredDuringSchedulingIgnoredDuringExecution | Array of [PodAffinityTerm](#PodAffinityTerm) |
+
+### add_preferred_term
+
+Helper to create, initialize and add an item to the `preferred` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.pod_affinity.add_preferred_term do
+    # Initialize newly created item
+  end
+end
+```
+
+### add_required_term
+
+Helper to create, initialize and add an item to the `required` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.affinity.pod_affinity.add_required_term do
+    # Initialize newly created item
+  end
+end
+```
