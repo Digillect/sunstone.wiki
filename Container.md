@@ -93,22 +93,57 @@ R.scope :backend do
   R.deployment do
     container do
       environment do
-        # Adds a value of the key 'DATABASE' from ConfigMap 'db' as an environment
+        # Adds a value of the key 'DATABASE' from the ConfigMap 'db' as an environment
         # variable 'DB_NAME' without failing if it is doesn't exists
         add_config_map_key :DB_NAME, :db, key: :DATABASE, optional: true
 
-        # Adds a value of the key 'DB_NAME' from ConfigMap 'backend' as an environment
+        # Adds a value of the key 'DB_NAME' from the ConfigMap 'backend' as an environment
         # variable 'DB_NAME' failing if it is doesn't exists
         add_config_map_key :DB_NAME, :backend, key: :DB_NAME
 
-        # The same as above, but ConfigMap's key name is defaulted to environment
+        # The same as above, but the ConfigMap's key name is defaulted to the environment
         # variable name (which is 'DB_NAME')
         add_config_map_key :DB_NAME, :backend
 
-        # The same as above, but ConfigMap's key name is defaulted to environment
-        # variable name (which is 'DB_NAME') and ConfigMap name itself is defaulted
+        # The same as above, but the ConfigMap's key name is defaulted to the environment
+        # variable name (which is 'DB_NAME') and the name of the ConfigMap itself is defaulted
         # to the name of the current scope (which is 'backend')
         add_config_map_key :DB_NAME
+      end
+    end
+  end
+end
+```
+
+#### add_secret_key
+
+Adds a specified key from the specified Secret as an environment variable with the specified name to the `env` array:
+
+```ruby
+R.scope :backend do
+  R.secret do
+    set DB_PASSWORD: 'supersecret'
+  end
+
+  R.deployment do
+    container do
+      environment do
+        # Adds a value of the key 'PASSWORD' from the Secret 'db' as an environment
+        # variable 'DB_PASSWORD' without failing if it is doesn't exists
+        add_secret_key :DB_PASSWORD, :db, key: :PASSWORD, optional: true
+
+        # Adds a value of the key 'DB_PASSWORD' from the Secret 'backend' as an environment
+        # variable 'DB_PASSWORD' failing if it is doesn't exists
+        add_secret_key :DB_PASSWORD, :backend, key: :DB_PASSWORD
+
+        # The same as above, but the ConfigMap's key name is defaulted to the environment
+        # variable name (which is 'DB_PASSWORD')
+        add_secret_key :DB_PASSWORD, :backend
+
+        # The same as above, but the ConfigMap's key name is defaulted to the environment
+        # variable name (which is 'DB_PASSWORD') and the name of the ConfigMap itself is defaulted
+        # to the name of the current scope (which is 'backend')
+        add_secret_key :DB_PASSWORD
       end
     end
   end
