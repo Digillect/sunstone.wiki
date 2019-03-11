@@ -14,7 +14,7 @@ DSL for the corresponding Kubernetes resources.
 - [[Scopes]]
 - [[Kubernetes Object Metadata]]
 
-## Pods Template Owners and Pod Specifications
+## Pods Template Owners and Pod Specification
 
 - [[Pod Template Owners]]
 - [[Pod Specification|PodSpec]]
