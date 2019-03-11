@@ -12,7 +12,7 @@ end
 
 However, usually, you'll need to access `.spec` field of PodTemplate and perform a number of actions related to that field, so Pod Template Owners provide `pod_template_spec` helper.
 
-## pod_template_spec
+## pod_spec
 
 Used to access [[Pod Specification]], value of the `pod_template.spec` field or execute a block in the context of PodTemplate `.spec` object:
 
@@ -20,7 +20,7 @@ Used to access [[Pod Specification]], value of the `pod_template.spec` field or 
 R.cron_job :hourly do
   schedule '0 * * * *'
 
-  pod_template_spec do
+  pod_spec do
     image_pull_secret 'registry-secret'
 
     restart_policy :OnFailure
@@ -30,8 +30,8 @@ end
 
 ## container
 
-A shortcut for `pod_template_spec.container` method.
+A shortcut for `pod_spec.container` method.
 
 ## volumes
 
-Shortcut for the `pod_template.spec.volumes`, used to add volumes to the PodTemplate.
+Shortcut for the `pod_template.spec.volumes`, used to add volumes to the Pod Template.
