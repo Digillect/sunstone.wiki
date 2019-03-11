@@ -16,8 +16,8 @@ Sets up main container of deployment with `tutum/hello-world` image.
 
 | Property | Kubernetes property | Type |
 |---|---|---|
-| args | args | Array of String |
-| command | command | Array of String |
+| [args](#Container.args) | args | Array of String |
+| [command](#Container.command) | command | Array of String |
 | env | env | Array of [EnvVar](#EnvVar) |
 | env_from | envFrom | Array of [EnvFromSource](#EnvFromSource) |
 | image | image | String |
@@ -37,3 +37,27 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | TODO: volume_devices | volumeDevices | Array of [VolumeDevice](#VolumeDevice) |
 | volume_mounts | volumeMounts | Array of [VolumeMounts](#VolumeMounts) |
 | working_dir | workingDir | String |
+
+### args
+
+<a name="Container.args"></a>Passing list of values adds them to the `args` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    args '-v', '1', '-l', 42
+  end
+end
+```
+
+### command
+
+<a name="Container.command"></a>Passing list of values adds them to the `command` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    command '/bin/sh', '-c', 'ls -al'
+  end
+end
+```
