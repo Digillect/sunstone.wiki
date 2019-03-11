@@ -74,7 +74,7 @@ The same as `container`, but for the initialization containers. Name is mandator
 
 ```ruby
 R.deployment :backend do
-  pod_template_spec do
+  pod_spec do
     init_container 'wait-for-database' do
       # Define how to wait for database
     end
