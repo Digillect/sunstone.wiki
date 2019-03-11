@@ -1,6 +1,6 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
 
 ## PodSpec
 
@@ -14,6 +14,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | dns_config | dnsConfig | [PodDNSConfig](#PodDNSConfig) |
 | dns_policy | dnsPolicy | String |
 | enable_service_links | enableServiceLinks | Boolean |
+| host_aliases | hostAliases | Array of [HostAlias](#HostAlias) |
 | host_ipc | hostIPC | Boolean |
 | host_network | hostNetwork | Boolean |
 | host_pid | hostPID | Boolean |
@@ -68,6 +69,18 @@ end
 ```
 
 Refer to the [[Container]] section for the details of the Container implementation.
+
+### host_alias
+
+Adds a new alias with the specified IP address and list of host names into the `host_aliases` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec do
+    host_alias '1.2.3.4', 'db', 'mydb', 'currentdb'
+  end
+end
+```
 
 ### init_container
 
@@ -163,3 +176,12 @@ end
 |---|---|---|
 | name | name | String |
 | value | value | String |
+
+## HostAlias
+
+<a name="HostAlias"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#hostalias-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| host_names | hostnames | Array of String |
+| ip | ip | String |
