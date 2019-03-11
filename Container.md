@@ -68,6 +68,8 @@ A complex helper to manipulate container's environment-oriented properties: `env
 
 #### add
 
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#envvar-v1-core)
+
 Key-value pairs passed to `add` are converted into `name` and `value` properties of `EnvVar` objects and added to `env` array:
 
 ```ruby
@@ -81,6 +83,8 @@ end
 ```
 
 #### add_config_map_key
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapkeyselector-v1-core)
 
 Adds a specified key from the specified ConfigMap as an environment variable with the specified name to the `env` array:
 
@@ -116,6 +120,8 @@ end
 ```
 
 #### add_secret_key
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#secretkeyselector-v1-core)
 
 Adds a specified key from the specified Secret as an environment variable with the specified name to the `env` array:
 
@@ -196,6 +202,8 @@ end
 
 #### use_config_map
 
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapenvsource-v1-core)
+
 Adds a reference to the specified ConfigMap to the `env_from` array:
 
 ```ruby
@@ -224,6 +232,8 @@ end
 
 #### use_secret
 
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#secretenvsource-v1-core)
+
 Adds a reference to the specified Secret to the `env_from` array:
 
 ```ruby
@@ -249,3 +259,28 @@ R.scope :backend do
   end
 end
 ```
+
+### expose_port
+
+Adds a port information to the `ports` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    expose_port 80, host_ip: '0.0.0.0', host_port: 8080, name: :http, protocol: :TCP
+  end
+end
+```
+
+### expose_default_http_port
+
+A shortcut for exposing container's port 80 with the name 'http:
+
+```ruby
+R.deployment :backend do
+  container do
+    expose_default_http_port
+  end
+end
+```
+
