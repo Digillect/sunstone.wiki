@@ -21,6 +21,7 @@ DSL for the corresponding Kubernetes resources.
 
 ## Workloads APIs
 
+- [[Container]]
 - [[CronJob]]
 - [[DaemonSet]]
 - [[Deployment]]
