@@ -1,6 +1,6 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `readinessGates`, `securityContext` and `tolerations`.
 
 ## PodSpec
 
@@ -20,6 +20,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | host_pid | hostPID | Boolean |
 | hostname | hostname | String |
 | node_name | nodeName | String |
+| node_selector | nodeSelector | Hash |
 | priority | priority | Integer |
 | priority_class_name | priorityClassName | String |
 | restart_policy | restartPolicy | String |
@@ -95,6 +96,20 @@ R.deployment :backend do
   end
 end
 ```
+
+### node_selector
+
+Calling `node_selector` and passing the set of key-value pairs assigns those pairs to the node selector:
+
+```ruby
+R.deployment :backend do
+  pod_spec do
+    node_selector kind: :backends, stage: :production
+  end
+end
+```
+
+While subsequent calls to `node_selector` helper will add (or overwrite) corresponding key-value pairs, calling `node_selector!` will **replace** existing set of labels.
 
 ### volumes
 
