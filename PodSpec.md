@@ -1,16 +1,17 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
 
 ## PodSpec
 
 [Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podspec-v1-core)
 
 | Property | Kubernetes property | Type |
-|------------|-----------------------|--------|
+|---|---|---|
 | active_deadline_seconds | activeDeadlineSeconds | Integer |
 | affinity | affinity | [[Affinity]] |
 | automount_service_account_token | automountServiceAccountToken | Boolean |
+| dns_config | dnsConfig | [PodDNSConfig](#PodDNSConfig) |
 | dns_policy | dnsPolicy | String |
 | enable_service_links | enableServiceLinks | Boolean |
 | host_ipc | hostIPC | Boolean |
@@ -105,3 +106,60 @@ R.scope :backend do
   end
 end
 ```
+
+## PodDNSConfig
+
+<a name="PodDNSConfig"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#poddnsconfig-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| nameservers | nameservers | Array of String |
+| options | options | Array of [PodDNSConfigOption](#PodDNSConfigOptions) |
+| searches | searches | Array of String |
+
+### nameservers
+
+With optional values passed adds those values to the `nameservers` array. For aesthetic purposes an alias `nameserver` is provided:
+
+```ruby
+R.deployment :backend do
+  pod_spec.dns_config do
+    nameservers '8.8.8.8', '2.2.2.2'
+    nameserver '4.4.4.4'
+  end
+end
+```
+
+### option
+
+Helper to creates, initialize with optional block and adds new option into the `options` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.dns_config do
+    option :ndots, '2'
+  end
+end
+```
+
+### searches
+
+With optional values passed adds those values to the `searches` arrat. For aesthetic purposes an alias `search` is provided:
+
+```ruby
+R.deployment :backend do
+  pod_spec.dns_config do
+    searches 'alfa.example.org', 'beta.example.org'
+    nameserver 'gamma.example.org'
+  end
+end
+```
+
+## PodDNSConfigOptions
+
+<a name="PodDNSConfigOptions"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#poddnsconfigoption-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| name | name | String |
+| value | value | String |
