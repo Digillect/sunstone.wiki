@@ -1,6 +1,6 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `affinity`, `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `dnsConfig`, `hostAliases`, `nodeSelector`, `readinessGates`, `securityContext` and `tolerations`.
 
 ## PodSpec
 
@@ -9,6 +9,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | Property | Kubernetes property | Type |
 |------------|-----------------------|--------|
 | active_deadline_seconds | activeDeadlineSeconds | Integer |
+| affinity | affinity | [[Affinity]] |
 | automount_service_account_token | automountServiceAccountToken | Boolean |
 | dns_policy | dnsPolicy | String |
 | enable_service_links | enableServiceLinks | Boolean |
