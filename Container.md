@@ -149,3 +149,46 @@ R.scope :backend do
   end
 end
 ```
+
+#### add_field
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#objectfieldselector-v1-core)
+
+Adds an environment variable with the reference to the property of the current object to the `env` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    environment do
+      add_field :KUBERNETES_POD_NAME, 'metadata.name'
+    end
+  end
+end
+```
+
+There is an optional last argument, `api_version` which can be used to alter the version of the schema the
+field path is written in terms of.
+
+#### add_resource_field
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#resourcefieldselector-v1-core)
+
+Adds an environment variable with the reference to the current (or specified) container's resource field to the `env` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    environment do
+      # Reference resource field from the same container
+      add_resource_field :KUBERNETES_MEMORY_LIMITS, 'limits.memory'
+    end
+  end
+
+  container :sidecar do
+    environment do
+      # Reference resource field from the main container with the divisor 1m
+      add_resource_field :KUBERNETES_CPU_REQUESTS, 'requests.cpu', container_name: :main, divisor: '1m'
+    end
+  end
+end
+```
