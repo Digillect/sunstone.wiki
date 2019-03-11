@@ -18,8 +18,8 @@ Sets up main container of deployment with `tutum/hello-world` image.
 |---|---|---|
 | [args](#Container.args) | args | Array of String |
 | [command](#Container.command) | command | Array of String |
-| env | env | Array of [EnvVar](#EnvVar) |
-| env_from | envFrom | Array of [EnvFromSource](#EnvFromSource) |
+| env | env | Array of EnvVar |
+| env_from | envFrom | Array of EnvFromSource |
 | image | image | String |
 | image_pull_policy | imagePullPolicy | String |
 | TODO: lifecycle | lifecycle | [Lifecycle](#Lifecycle) |
@@ -58,6 +58,59 @@ end
 R.deployment :backend do
   container do
     command '/bin/sh', '-c', 'ls -al'
+  end
+end
+```
+
+### environment
+
+A complex helper to manipulate container's environment-oriented properties: `env` and `env_from`.
+
+#### add
+
+Key-value pairs passed to `add` are converted into `name` and `value` properties of `EnvVar` objects and added to `env` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    environment do
+      add DB_NAME: 'backend', DB_USER: 'postgres'
+    end
+  end
+end
+```
+
+#### add_config_map_key
+
+Adds a specified key from the specified ConfigMap as an environment variable with the specified name to the `env` array:
+
+```ruby
+R.scope :backend do
+  R.config_map do
+    set DB_NAME: 'database'
+  end
+
+  R.deployment do
+    container do
+      environment do
+        # Adds a value of the key 'DATABASE' from ConfigMap 'db' as an environment
+        # variable 'DB_NAME' without failing if it is doesn't exists
+        add_config_map_key :DB_NAME, :db, key: :DATABASE, optional: true
+
+        # Adds a value of the key 'DB_NAME' from ConfigMap 'backend' as an environment
+        # variable 'DB_NAME' failing if it is doesn't exists
+        add_config_map_key :DB_NAME, :backend, key: :DB_NAME
+
+        # The same as above, but ConfigMap's key name is defaulted to environment
+        # variable name (which is 'DB_NAME')
+        add_config_map_key :DB_NAME, :backend
+
+        # The same as above, but ConfigMap's key name is defaulted to environment
+        # variable name (which is 'DB_NAME') and ConfigMap name itself is defaulted
+        # to the name of the current scope (which is 'backend')
+        add_config_map_key :DB_NAME
+      end
+    end
   end
 end
 ```
