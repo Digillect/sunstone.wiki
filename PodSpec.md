@@ -1,6 +1,6 @@
 ## Notes
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `securityContext` and `tolerations`.
+Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `tolerations`.
 
 ## PodSpec
 
@@ -26,6 +26,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | readiness_gates | readinessGates | Array of [PodReadinessGate](#PodReadinessGate) |
 | restart_policy | restartPolicy | String |
 | runtime_class_name | runtimeClassName | String |
+| security_context | securityContext | [PodSecurityContext](#PodSecurityContext) |
 | scheduler_name | schedulerName | String |
 | service_account_name | serviceAccountName | String |
 | share_process_namespace | shareProcessNamespace | Boolean |
@@ -223,3 +224,49 @@ end
 | Property | Kubernetes property | Type |
 |---|---|---|
 | condition_type | conditionType | String |
+
+## PodSecurityContext
+
+<a name="PodSecurityContext"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#podsecuritycontext-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| fs_group | fsGroup | Integer |
+| run_as_group | runAsGroup | Integer |
+| run_as_non_root | runAsNonRoot | Boolean |
+| run_as_user | runAsUser | Integer |
+| se_linux_options | seLinuxOptions | [SELinuxOptions](#SELinuxOptions) |
+| supplemental_groups | supplementalGroups | Array of Integer |
+| sysctls | sysctls | Array of [Sysctl](#Sysctl) |
+
+### sysctls
+
+Passing set of key-value pairs to the `sysctls` helper (or `sysctl` alias) method will convert them into the instances of [Sysctl](#Sysctl) and add them to the `sysctls` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec.security_context do
+    sysctl 'fs.file-max': '64000'
+  end
+end
+```
+
+## SELinuxOptions
+
+<a name="SELinuxOptions"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#selinuxoptions-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| level | level | String |
+| role | role | String |
+| type | type | String |
+| user | user | String |
+
+## Sysctl
+
+<a name="Sysctl"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#sysctl-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| name | name | String |
+| value | value | String |
