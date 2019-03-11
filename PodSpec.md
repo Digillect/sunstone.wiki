@@ -1,6 +1,17 @@
-## Notes
+## Quick Start
 
-Sunstone implementation of PodSpec is as close as possible to the original specification with the exception of the following fields, which are not implemented yet: `tolerations`.
+```ruby
+R.deployment :backend do
+  pod_spec do
+    hostname :backend
+    restart_policy :OnFailure
+
+    container do
+      image 'tutum/hello-world'
+    end
+  end
+end
+```
 
 ## PodSpec
 
@@ -32,6 +43,7 @@ Sunstone implementation of PodSpec is as close as possible to the original speci
 | share_process_namespace | shareProcessNamespace | Boolean |
 | subdomain | subdomain | String |
 | termination_grace_period_seconds | terminationGracePeriodSeconds | Integer |
+| tolerations | tolerations | Array of [Toleration](#Toleration) |
 | image_pull_secrets | imagePullSecrets | Array of LocalObjectReference |
 | containers | containers | Array of Containers |
 | init_containers | initContainers | Array of Containers |
@@ -43,7 +55,7 @@ This property receives a list of resource names in its command form. For example
 
 ```ruby
 R.deployment :frontend do
-  pod_template_spec.image_pull_secrets 'image-pull-secret'
+  pod_spec.image_pull_secrets 'image-pull-secret'
 end
 ```
 
@@ -51,7 +63,7 @@ There is also an `image_pull_secret` alias of `image_pull_secrets`, solely for a
 
 ### container
 
-Used to access named container in PodTemplate. If the name is not specified, the default name `main` is implied. Can be used as an accessor or a block context:
+Used to access named container in Pod. If the name is not specified, the default name `main` is implied. Can be used as an accessor or a block context:
 
 ```ruby
 R.deployment :frontend do
@@ -126,6 +138,20 @@ end
 ```
 
 For the aesthetic purposes an alias `readiness_gate` is provided.
+
+### toleration
+
+Helper to create and provide for initialization new [Toleration](#Toleration) item, which is then added to `tolerations` array:
+
+```ruby
+R.deployment :backend do
+  pod_spec do
+    toleration do
+      # Setup new toleration
+    end
+  end
+end
+```
 
 ### volumes
 
@@ -269,4 +295,16 @@ end
 | Property | Kubernetes property | Type |
 |---|---|---|
 | name | name | String |
+| value | value | String |
+
+## Toleration
+
+<a name="Toleration"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#toleration-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| effect | effect | String |
+| key | key | String |
+| operator | operator | String |
+| toleration_seconds | tolerationSeconds | Integer |
 | value | value | String |
