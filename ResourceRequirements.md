@@ -18,3 +18,21 @@ end
 | requests | requests | [ResourceRequirementsSet](#ResourceRequirementsSet) |
 
 ## ResourceRequirementsSet
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| cpu | cpu | Numeric or String |
+| memory | memory | Numeric or String |
+| storage | storage | Numeric or String |
+| ephemeral_storage | ephemeral-storage | Numeric or String |
+
+### extended_resource
+
+Gets or sets a value for the extended resource with the given name:
+
+```ruby
+container do
+  # Set the value of extended resource example.org/foo to 0.5
+  resources.requests.extended_resource 'example.org/foo', 0.5
+end
+```
