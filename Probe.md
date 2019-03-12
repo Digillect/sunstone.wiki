@@ -29,6 +29,8 @@ end
 | tcp_socket | tcpSocket | [TCPSocketAction](#TCPSocketAction) |
 | timeout_seconds | timeoutSeconds | Integer |
 
+Since the Probe is an [[ActionsOwner]] all helpers defined there are available in Probe.
+
 ### use_command
 
 Creates, configures and assigns [ExecAction](#ExecAction) with the specified command and arguments:
