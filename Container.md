@@ -34,7 +34,7 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | termination_message_path | terminationMessagePath | String |
 | termination_message_policy | terminationMessagePolicy | String |
 | tty | tty | Boolean |
-| TODO: volume_devices | volumeDevices | Array of [VolumeDevice](#VolumeDevice) |
+| volume_devices | volumeDevices | Array of [VolumeDevice](#VolumeDevice) |
 | volume_mounts | volumeMounts | Array of [VolumeMount](#VolumeMount) |
 | working_dir | workingDir | String |
 
@@ -300,15 +300,27 @@ R.deployment :backend do
 end
 ```
 
+### mount_device
+
+Adds a [VolumeDevice](#VolumeDevice) with the specified parameters to the `volume_devices` array:
+
+```ruby
+R.deployment :backend do
+  container do
+    mount_device :data, '/data'
+  end
+end
+```
+
 ### mount_volume
 
-Adds a [VolumeMount](#VolumeMount) with specified parameters to the `volume_mounts` array:
+Adds a [VolumeMount](#VolumeMount) with the specified parameters to the `volume_mounts` array:
 
 ```ruby
 R.deployment :backend do
   container do
     # Mount volume 'appsettings' at path '/etc/config'
-    mount_volume :appsettings, '/etc/config', readonly: true
+    mount_device :data, '/data'
 
     # Mount volume 'appsettings' at path '/etc/config' marking it as readonly
     mount_volume :appsettings, '/etc/config', readonly: true
@@ -356,6 +368,15 @@ end
 | tcp_socket | tcpSocket | [TCPSocketAction](ActionsOwner#TCPSocketAction) |
 
 Handler also provides all helpers defined by an [[ActionsOwner]].
+
+## VolumeDevice
+
+<a name="VolumeDevice"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#volumedevice-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| device_path | devicePath | String |
+| name | name | String |
 
 ## VolumeMount
 
