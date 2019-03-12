@@ -284,3 +284,26 @@ R.deployment :backend do
 end
 ```
 
+### image(image=nil, image_pull_policy=nil)
+
+With arguments passed sets image and optionally sets image pull policy for the container:
+
+```ruby
+R.deployment :backend do
+  container do
+    image 'myregistry.com/backend:latest', :IfNotExists
+  end
+end
+```
+
+### mount_volume(volume_name, mount_path, readonly: nil, mount_propagation: nil, sub_path: nil)
+
+Mounts a volume with the specified name at the specified path. Volume can optionally be marked as readonly.
+
+```ruby
+R.deployment :backend do
+  container do
+    mount_volume :appsettings, '/etc/config', readonly: true
+  end
+end
+```
