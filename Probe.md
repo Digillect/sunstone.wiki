@@ -1,5 +1,19 @@
 ## Quick Start
 
+```ruby
+R.deployment :backend do
+  container do
+    liveness_probe do
+      http_get '/api/status/liveness'
+    end
+
+    readiness_probe do
+      http_get '/api/status/readiness'
+    end
+  end
+end
+```
+
 ## Probe
 
 [Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#probe-v1-core)
