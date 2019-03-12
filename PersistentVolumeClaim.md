@@ -90,7 +90,7 @@ end
 ### storage_limit
 <a name="PersistentVolumeClaimSpec.storage_limit"></a>
 
-Sets the value of `resources.limit.storage`:
+Sets the value of `resources.limits.storage`:
 
 ```ruby
 R.persistent_volume_claim :database do
@@ -101,7 +101,7 @@ end
 ### storage_request
 <a name="PersistentVolumeClaimSpec.storage_request"></a>
 
-Sets the value of `resources.request.storage`:
+Sets the value of `resources.requests.storage`:
 
 ```ruby
 R.persistent_volume_claim :database do
