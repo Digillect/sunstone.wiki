@@ -23,10 +23,10 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | image | image | String |
 | image_pull_policy | imagePullPolicy | String |
 | TODO: lifecycle | lifecycle | [Lifecycle](#Lifecycle) |
-| liveness_probe | livenessProbe | [Probe](#Probe) |
+| liveness_probe | livenessProbe | [[Probe]] |
 | name | name | String |
 | ports | ports | Array of [ContainerPort](#ContainerPort) |
-| readiness_probe | readinessProbe | [Probe](#Probe) |
+| readiness_probe | readinessProbe | [[Probe]] |
 | TODO: resources | resources | [ResourceRequirements](#ResourceRequirements) |
 | TODO: security_context | securityContext | [SecurityContext](#SecurityContext) |
 | stdin | stdin | Boolean |
