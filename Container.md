@@ -27,7 +27,7 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | name | name | String |
 | ports | ports | Array of [ContainerPort](#ContainerPort) |
 | readiness_probe | readinessProbe | [[Probe]] |
-| TODO: resources | resources | [ResourceRequirements](#ResourceRequirements) |
+| resources | resources | [ResourceRequirements](#ResourceRequirements) |
 | TODO: security_context | securityContext | [SecurityContext](#SecurityContext) |
 | stdin | stdin | Boolean |
 | stdin_once | stdinOnce | Boolean |
