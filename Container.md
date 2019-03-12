@@ -22,7 +22,7 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | env_from | envFrom | Array of EnvFromSource |
 | image | image | String |
 | image_pull_policy | imagePullPolicy | String |
-| TODO: lifecycle | lifecycle | [Lifecycle](#Lifecycle) |
+| lifecycle | lifecycle | [Lifecycle](#Lifecycle) |
 | liveness_probe | livenessProbe | [[Probe]] |
 | name | name | String |
 | ports | ports | Array of [ContainerPort](#ContainerPort) |
@@ -326,7 +326,7 @@ end
 
 ## ContainerPort
 
-<a name="#ContainerPort"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#containerport-v1-core)
+<a name="ContainerPort"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#containerport-v1-core)
 
 | Property | Kubernetes property | Type |
 |---|---|---|
@@ -335,6 +335,27 @@ end
 | host_port | hostPort | Integer |
 | name | name | String |
 | protocol | protocol | String |
+
+## Lifecycle
+
+<a name="Lifecycle"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#lifecycle-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| post_start | postStart | [Handler](#Handler) |
+| pre_stop | preStop | [Handler](#Handler) |
+
+## Handler
+
+<a name="Handler"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#handler-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| exec | exec | [ExecAction](ActionsOwner#ExecAction) |
+| http_get | httpGet | [HTTPGetAction](ActionsOwner#HTTPGetAction) |
+| tcp_socket | tcpSocket | [TCPSocketAction](ActionsOwner#TCPSocketAction) |
+
+Handler also provides all helpers defined by an [[ActionsOwner]].
 
 ## VolumeMount
 
