@@ -35,7 +35,7 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | termination_message_policy | terminationMessagePolicy | String |
 | tty | tty | Boolean |
 | TODO: volume_devices | volumeDevices | Array of [VolumeDevice](#VolumeDevice) |
-| volume_mounts | volumeMounts | Array of [VolumeMounts](#VolumeMounts) |
+| volume_mounts | volumeMounts | Array of [VolumeMount](#VolumeMount) |
 | working_dir | workingDir | String |
 
 ### args
