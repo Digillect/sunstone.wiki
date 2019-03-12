@@ -28,7 +28,7 @@ Sets up main container of deployment with `tutum/hello-world` image.
 | ports | ports | Array of [ContainerPort](#ContainerPort) |
 | readiness_probe | readinessProbe | [[Probe]] |
 | resources | resources | [ResourceRequirements](#ResourceRequirements) |
-| TODO: security_context | securityContext | [SecurityContext](#SecurityContext) |
+| security_context | securityContext | [SecurityContext](#SecurityContext) |
 | stdin | stdin | Boolean |
 | stdin_once | stdinOnce | Boolean |
 | termination_message_path | terminationMessagePath | String |
@@ -368,3 +368,48 @@ Handler also provides all helpers defined by an [[ActionsOwner]].
 | name | name | String |
 | readonly | readOnly | Boolean |
 | sub_path | subPath | String |
+
+## SecurityContext
+
+<a name="SecurityContext"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#securitycontext-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| allow_privilege_escalation | allowPrivilegeEscalation | Boolean |
+| capabilities | capabilities | [Capabilities](#Capabilities) |
+| privileged | privileged | Boolean |
+| proc_mount | procMount | String |
+| readonly_root_filesystem | readOnlyRootFilesystem | Boolean |
+| run_as_group | runAsGroup | Integer |
+| run_as_non_root | runAsNonRoot | Boolean |
+| run_as_user | runAsUser | Integer |
+| se_linux_options | seLinuxOptions | [SELinuxOptions](PodSpec#SELinuxOptions) |
+
+## Capabilities
+
+<a name="Capabilities"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#capabilities-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| add | add | Array of String |
+| drop | drop | Array of String |
+
+### add
+
+When list of values is passed `add` adds them to the `add` array:
+
+```ruby
+container do
+  security_context.capabilities.add 'A', 'B', 'C'
+end
+```
+
+### drop
+
+When list of values is passed `drop` adds them to the `drop` array:
+
+```ruby
+container do
+  security_context.capabilities.drop 'A', 'B', 'C'
+end
+```
