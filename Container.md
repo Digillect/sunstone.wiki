@@ -302,9 +302,7 @@ end
 
 ### mount_volume
 
-[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#volumemount-v1-core)
-
-Mounts a volume with the specified name at the specified path. Volume can optionally be marked as readonly.
+Adds a [VolumeMount](#VolumeMount) with specified parameters to the `volume_mounts` array:
 
 ```ruby
 R.deployment :backend do
@@ -325,3 +323,27 @@ R.deployment :backend do
   end
 end
 ```
+
+## ContainerPort
+
+<a name="#ContainerPort"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#containerport-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| container_port | containerPort | Integer |
+| host_ip | hostIP | String |
+| host_port | hostPort | Integer |
+| name | name | String |
+| protocol | protocol | String |
+
+## VolumeMount
+
+<a name="VolumeMount"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#volumemount-v1-core)
+
+| Property | Kubernetes property | Type |
+|---|---|---|
+| mount_path | mountPath | String |
+| mount_propagation | mountPropagation | String |
+| name | name | String |
+| readonly | readOnly | Boolean |
+| sub_path | subPath | String |
