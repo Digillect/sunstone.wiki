@@ -284,26 +284,44 @@ R.deployment :backend do
 end
 ```
 
-### image(image=nil, image_pull_policy=nil)
+### image
 
 With arguments passed sets image and optionally sets image pull policy for the container:
 
 ```ruby
 R.deployment :backend do
   container do
+    # Specify image 
+    image 'myregistry.com/backend:latest'
+
+    # Specify image and image pull policy
     image 'myregistry.com/backend:latest', :IfNotExists
   end
 end
 ```
 
-### mount_volume(volume_name, mount_path, readonly: nil, mount_propagation: nil, sub_path: nil)
+### mount_volume
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#volumemount-v1-core)
 
 Mounts a volume with the specified name at the specified path. Volume can optionally be marked as readonly.
 
 ```ruby
 R.deployment :backend do
   container do
+    # Mount volume 'appsettings' at path '/etc/config'
     mount_volume :appsettings, '/etc/config', readonly: true
+
+    # Mount volume 'appsettings' at path '/etc/config' marking it as readonly
+    mount_volume :appsettings, '/etc/config', readonly: true
+
+    # Mount volume 'appsettings' at path '/etc/config' marking it as readonly
+    mount_volume :appsettings, '/etc/config', readonly: true
+
+    # Mount volume 'appsettings' at path '/etc/config' marking it as readonly,
+    # specifying mount propagation mode and root inside the volume
+    mount_volume :appsettings, '/etc/config', readonly: true,
+                 mount_propagation: :MountPropagationNone, sub_path: '/data'
   end
 end
 ```
