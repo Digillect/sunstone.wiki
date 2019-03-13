@@ -10,7 +10,7 @@ end
 
 ## VolumeArray
 
-`VolumeArray` is an Array of [[Volume]] instances with additional helpers to create them.
+`VolumeArray` contains list of volumes to be mount to the Pod. To mount the volume use one of the following helpers:
 
 ### config_map
 
