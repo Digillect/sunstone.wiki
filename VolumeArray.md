@@ -1,0 +1,79 @@
+## Quick Start
+
+```ruby
+volumes do
+  config_map 'config-volume', appsettings: 'appsettings.json'
+  empty_dir :temp
+end
+```
+
+## VolumeArray
+
+`VolumeArray` is an Array of [[Volume]] instances with additional helpers to create them.
+
+### config_map
+
+Adds a named volume with the configured [ConfigMapVolumeSource](#ConfigMapVolumeSource) to the Pod. You can specify the name of the ConfigMap (if not then current Scope will be used as a name) and the Hash of ConfigMap keys and file names:
+
+```ruby
+R.scope :backend do
+  config_map do
+    file appsettings: 'files/appsettings.json'
+  end
+
+  deployment do
+    container do
+      mount_volume 'config-volume', '/etc/config'
+    end
+
+    volumes.config_map 'config-volume', appsettings: 'appsettings.json'
+  end
+end
+```
+
+### empty_dir
+
+Adds a named volume with the configured [EmptyDirVolumeSource](#EmptyDirVolumeSource) to the Pod:
+
+```ruby
+volumes do
+  # Create default empty directory volume without size limit
+  empty_dir :temp
+
+  # Create empty directory volume with size limit set to 4Gi
+  empty_dir :temp, size_limit: '4Gi'
+
+  # Create in-memory empty directory with size limit set to 200Mi
+  empty_dir :temp, size_limit: '200Mi', in_memory: true
+end
+```
+
+## ConfigMapVolumeSource
+
+<a name="ConfigMapVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| default_mode | defaultMode | Integer |
+| items | items | Array of [KeyToPath](#KeyToPath) |
+| name | name | String |
+| optional | optional | Boolean |
+
+## KeyToPath
+
+<a name="KeyToPath"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#keytopath-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| key | key | String |
+| mode | mode | Integer |
+| path | path | String |
+
+## EmptyDirVolumeSource
+
+<a name="EmptyDirVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#emptydirvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| medium | medium | String |
+| size_limit | sizeLimit | Integer or String |
