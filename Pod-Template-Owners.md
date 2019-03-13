@@ -14,7 +14,7 @@ However, usually, you'll need to access `.spec` field of PodTemplate and perform
 
 ## pod_spec
 
-Used to access [[Pod Specification]], value of the `pod_template.spec` field or execute a block in the context of PodTemplate `.spec` object:
+Used to access [[Pod Specification|PodSpec]], value of the `pod_template.spec` field or execute a block in the context of PodTemplate `.spec` object:
 
 ```ruby
 R.cron_job :hourly do
