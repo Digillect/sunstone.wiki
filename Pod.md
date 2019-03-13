@@ -21,8 +21,8 @@ end
 
 ### container
 
-A shortcut to `spec.container`.
+A shortcut to [`spec.container`](PodSpec#container).
 
 ### volumes
 
-A shortcut to `spec.volumes`.
+A shortcut to [`spec.volumes`](VolumeArray).
