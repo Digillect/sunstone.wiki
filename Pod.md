@@ -1,13 +1,7 @@
 ## Quick Start
 
 ```ruby
-R.deployment :backend do
-  # Specify number of replicas
-  replicas 2
-
-  # Specify labels
-  match_labels feature: :main, component: :backend
-
+R.pod :backend do
   container do
     # Define main container
   end
