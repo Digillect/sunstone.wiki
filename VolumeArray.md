@@ -6,6 +6,7 @@ volumes do
   empty_dir :temp
   host_path :logs, '/var/log'
   nfs :export, 'files.example.org', '/data/export'
+  persistent_volume_claim :data, 'db-data'
 end
 ```
 
@@ -74,6 +75,22 @@ volumes do
 end
 ```
 
+### persistent_volume_claim
+
+Adds a named volume with the configured [PersistentVolumeClaimVolumeSource](#PersistentVolumeClaimVolumeSource) to the Pod:
+
+```ruby
+volumes do
+  # Add volume 'data' bound to PVC 'db-data'
+  persistent_volume_claim :data, 'db-data'
+
+  # The same, but add volume as read only and using an alias
+  pvc :data, 'db-data', readonly: true
+end
+```
+
+An alias `pvc` is also available to save some characters when typing.
+
 ## ConfigMapVolumeSource
 
 <a name="ConfigMapVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
@@ -122,3 +139,12 @@ end
 | path | path | String |
 | readonly | readOnly | Boolean |
 | server | server | String |
+
+## PersistentVolumeClaimVolumeSource
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#persistentvolumeclaimvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| claim_name | claimName | String |
+| readonly | readOnly | Boolean |
