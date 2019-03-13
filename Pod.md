@@ -18,3 +18,11 @@ end
 | --- | --- | --- |
 | metadata | metadata | [[Kubernetes Object Metadata]] |
 | spec | spec | [[PodSpec]] |
+
+### container
+
+A shortcut to `spec.container`.
+
+### volumes
+
+A shortcut to `spec.volumes`.
