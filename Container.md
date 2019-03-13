@@ -64,7 +64,8 @@ end
 
 ### environment
 
-A complex helper to manipulate container's environment-oriented properties: `env` and `env_from`.
+A complex helper to manipulate container's environment-oriented properties `env` and `env_from`. Available
+methods are described in [[ContainerEnvironmentHelper]].
 
 #### add
 
