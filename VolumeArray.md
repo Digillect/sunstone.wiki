@@ -5,6 +5,7 @@ volumes do
   config_map 'config-volume', appsettings: 'appsettings.json'
   empty_dir :temp
   host_path :logs, '/var/log'
+  nfs :export, 'files.example.org', '/data/export'
 end
 ```
 
@@ -59,6 +60,20 @@ volumes do
 end
 ```
 
+### nfs
+
+Adds a named volume with the configured [NFSVolumeSource](#NFSVolumeSource) to the Pod:
+
+```ruby
+volumes do
+  # Add path /data from server files.example.org as the volume named 'data'
+  nfs :data, 'files.example.org', '/data'
+
+  # The same, but volume is read-only
+  nfs :data, 'files.example.org', '/data', readonly: true
+end
+```
+
 ## ConfigMapVolumeSource
 
 <a name="ConfigMapVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
@@ -97,3 +112,13 @@ end
 |:---|:---|:---|
 | path | path | String |
 | type | type | String |
+
+## NFSVolumeSource
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#nfsvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| path | path | String |
+| readonly | readOnly | Boolean |
+| server | server | String |
