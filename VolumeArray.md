@@ -4,6 +4,7 @@
 volumes do
   config_map 'config-volume', appsettings: 'appsettings.json'
   empty_dir :temp
+  host_path :logs, '/var/log'
 end
 ```
 
@@ -48,6 +49,16 @@ volumes do
 end
 ```
 
+### host_path
+
+Adds a named volume with the configured [HostPathVolumeSource](#HostPathVolumeSource) to the Pod:
+
+```ruby
+volumes do
+  host_path :logs, '/var/log'
+end
+```
+
 ## ConfigMapVolumeSource
 
 <a name="ConfigMapVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
@@ -77,3 +88,12 @@ end
 |:---|:---|:---|
 | medium | medium | String |
 | size_limit | sizeLimit | Integer or String |
+
+## HostPathVolumeSource
+
+<a name="HostPathVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#hostpathvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| path | path | String |
+| type | type | String |
