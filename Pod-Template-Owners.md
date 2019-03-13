@@ -30,8 +30,8 @@ end
 
 ## container
 
-A shortcut for `pod_spec.container` method.
+A shortcut to [`pod_spec.container`](PodSpec#container).
 
 ## volumes
 
-Shortcut for the `pod_template.spec.volumes`, used to add volumes to the Pod Template.
+A shortcut to [`pod_spec.volumes`](VolumeArray).
