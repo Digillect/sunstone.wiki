@@ -13,7 +13,7 @@ end
 
 ## VolumeArray
 
-`VolumeArray` contains list of volumes to be mount to the Pod. To mount the volume use one of the following helpers:
+`VolumeArray` contains list of volumes to be mounted to the [[Pod]]. To mount the volume use one of the following helpers:
 
 ### config_map
 
