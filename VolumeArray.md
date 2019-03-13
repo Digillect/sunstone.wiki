@@ -7,6 +7,7 @@ volumes do
   host_path :logs, '/var/log'
   nfs :export, 'files.example.org', '/data/export'
   persistent_volume_claim :data, 'db-data'
+  secret :secrets, 'application-secrets', passwords: 'passwords.txt'
 end
 ```
 
@@ -16,7 +17,7 @@ end
 
 ### config_map
 
-Adds a named volume with the configured [ConfigMapVolumeSource](#ConfigMapVolumeSource) to the Pod. You can specify the name of the ConfigMap (if not then current Scope will be used as a name) and the Hash of ConfigMap keys and file names:
+Adds a named volume with the configured [ConfigMapVolumeSource](#ConfigMapVolumeSource) to the Pod. You can specify the name of the ConfigMap (if not then current Scope will be used as a name) and the set of the ConfigMap keys and corresponding file names:
 
 ```ruby
 R.scope :backend do
@@ -29,7 +30,17 @@ R.scope :backend do
       mount_volume 'config-volume', '/etc/config'
     end
 
+    # Add volume named 'config-volume' from the ConfigMap 'backend',
+    # exposing key 'appsettings' as a file 'appsettings.json'
+    volumes.config_map 'config-volume', :backend, appsettings: 'appsettings.json'
+
+    # The same, but ConfigMap defaults to the current scope (which is 'backend')
     volumes.config_map 'config-volume', appsettings: 'appsettings.json'
+
+    # The same, but perform an extra configuration
+    volumes.config_map 'config-volume', appsettings: 'appsettings.json' do
+      optional!
+    end
   end
 end
 ```
@@ -91,9 +102,40 @@ end
 
 An alias `pvc` is also available to save some characters when typing.
 
+### secret
+
+Adds a named volume with the configured [SecretVolumeSource](#SecretVolumeSource) to the Pod. You can specify the name of the Secret (if not then current Scope will be used as a name) and the set of the Secret keys and corresponding file names:
+
+```ruby
+R.scope :backend do
+  secret do
+    file passwords: 'files/passwords.txt'
+  end
+
+  deployment do
+    container do
+      mount_volume :passwords, '/var/data'
+    end
+
+    # Add volume named 'passwords' from the secret 'secret-passwords'
+    # exposing key 'passwords' as file 'passwords.txt'
+    volumes.secret :passwords, 'secret-passwords', passwords: 'passwords.txt'
+
+    # The same, but use the secret with the same name as the current scope
+    volumes.secret :passwords, passwords: 'passwords.txt'
+
+    # The same, but perform extra-configuration afterwards
+    volumes.secret :passwords, passwords: 'passwords.txt' do
+      default_mode 0600
+      optional!
+    end
+  end
+end
+```
+
 ## ConfigMapVolumeSource
 
-<a name="ConfigMapVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapvolumesource-v1-core)
 
 | Property | Kubernetes property | Type |
 |:---|:---|:---|
@@ -104,7 +146,7 @@ An alias `pvc` is also available to save some characters when typing.
 
 ## KeyToPath
 
-<a name="KeyToPath"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#keytopath-v1-core)
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#keytopath-v1-core)
 
 | Property | Kubernetes property | Type |
 |:---|:---|:---|
@@ -114,7 +156,7 @@ An alias `pvc` is also available to save some characters when typing.
 
 ## EmptyDirVolumeSource
 
-<a name="EmptyDirVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#emptydirvolumesource-v1-core)
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#emptydirvolumesource-v1-core)
 
 | Property | Kubernetes property | Type |
 |:---|:---|:---|
@@ -123,7 +165,7 @@ An alias `pvc` is also available to save some characters when typing.
 
 ## HostPathVolumeSource
 
-<a name="HostPathVolumeSource"></a>[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#hostpathvolumesource-v1-core)
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#hostpathvolumesource-v1-core)
 
 | Property | Kubernetes property | Type |
 |:---|:---|:---|
@@ -148,3 +190,14 @@ An alias `pvc` is also available to save some characters when typing.
 |:---|:---|:---|
 | claim_name | claimName | String |
 | readonly | readOnly | Boolean |
+
+## SecretVolumeSource
+
+[Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#secretvolumesource-v1-core)
+
+| Property | Kubernetes property | Type |
+|:---|:---|:---|
+| default_mode | defaultMode | Integer |
+| items | items | Array of [KeyToPath](#KeyToPath) |
+| secret_name | secretName | String |
+| optional | optional | Boolean |
