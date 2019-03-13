@@ -47,7 +47,7 @@ end
 | image_pull_secrets | imagePullSecrets | Array of LocalObjectReference |
 | containers | containers | Array of Containers |
 | init_containers | initContainers | Array of Containers |
-| volumes | volumes | Array of Volumes |
+| volumes | volumes | [[VolumeArray]] |
 
 ### image_pull_secrets
 
@@ -153,29 +153,6 @@ R.deployment :backend do
 end
 ```
 
-### volumes
-
-`volumes` is an array of volumes attached to the Pod. To add individual volume use helpers, described below.
-
-#### config_map
-
-Adds a ConfigMap volume to the Pod. You can specify the name of the ConfigMap (if not then current Scope will be used as a name) and the Hash of ConfigMap keys and file names:
-
-```ruby
-R.scope :backend do
-  config_map do
-    file appsettings: 'files/appsettings.json'
-  end
-
-  deployment do
-    container do
-      mount_volume 'config-volume', '/etc/config'
-    end
-
-    volumes.config_map 'config-volume', appsettings: 'appsettings.json'
-  end
-end
-```
 
 ## PodDNSConfig
 
