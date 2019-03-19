@@ -17,7 +17,7 @@ end
 
 ### config_map
 
-Adds a named volume with the configured [ConfigMapVolumeSource](#ConfigMapVolumeSource) to the Pod. You can specify the name of the ConfigMap (if not then current Scope will be used as a name) and the set of the ConfigMap keys and corresponding file names:
+Adds a named volume with the configured [ConfigMapVolumeSource](#ConfigMapVolumeSource) to the Pod. You can specify the name of the ConfigMap (if not, then the name of the top-level object will be used) and the set of the ConfigMap keys and corresponding file names:
 
 ```ruby
 R.scope :backend do
@@ -104,7 +104,7 @@ An alias `pvc` is also available to save some characters when typing.
 
 ### secret
 
-Adds a named volume with the configured [SecretVolumeSource](#SecretVolumeSource) to the Pod. You can specify the name of the Secret (if not then current Scope will be used as a name) and the set of the Secret keys and corresponding file names:
+Adds a named volume with the configured [SecretVolumeSource](#SecretVolumeSource) to the Pod. You can specify the name of the Secret (if not, then the name of the top-level object will be used) and the set of the Secret keys and corresponding file names:
 
 ```ruby
 R.scope :backend do
