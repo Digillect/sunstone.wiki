@@ -19,6 +19,8 @@ environment do
 end
 ```
 
+If the environment variable with the same name is already defined it will be overwritten.
+
 ## add_config_map_key
 
 [Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#configmapkeyselector-v1-core)
@@ -45,6 +47,8 @@ environment do
   add_config_map_key :DB_NAME
 end
 ```
+
+If the environment variable with the same name is already defined it will be overwritten.
 
 ## add_secret_key
 
@@ -73,6 +77,8 @@ environment do
 end
 ```
 
+If the environment variable with the same name is already defined it will be overwritten.
+
 ## add_field
 
 [Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#objectfieldselector-v1-core)
@@ -87,6 +93,8 @@ end
 
 There is an optional last argument, `api_version` which can be used to alter the version of the schema the
 field path is written in terms of.
+
+If the environment variable with the same name is already defined it will be overwritten.
 
 ## add_resource_field
 
@@ -104,6 +112,8 @@ environment do
                      container_name: :main, divisor: '1m'
 end
 ```
+
+If the environment variable with the same name is already defined it will be overwritten.
 
 ## use_config_map
 
@@ -125,6 +135,8 @@ environment do
 end
 ```
 
+If the ConfigMap with the same name has already been referenced then `use_config_map` does nothing.
+
 ## use_secret
 
 [Kubernetes Documentation](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.13/#secretenvsource-v1-core)
@@ -144,3 +156,5 @@ environment do
   use_secret :s3, optional: true, prefix: 'S3_'
 end
 ```
+
+If the Secret with the same name has already been referenced then `use_secret` does nothing.
