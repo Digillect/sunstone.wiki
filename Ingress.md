@@ -33,6 +33,12 @@ R.ingress :frontend do
 
   # Specify port and path
   add_rule 'www.example.org', 'frontend-new', path: '/new', service_port: 8080
+
+  # Add more than one backend/path
+  add_rule 'www.example.org' do
+    # Also route everything under /api to service 'api', port 80
+    add_path :api, 80, '/api'
+  end
 end
 ```
 
