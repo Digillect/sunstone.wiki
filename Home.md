@@ -1,5 +1,44 @@
 Welcome to the Sunstone wiki!
 
-For the quick start try [[Tutorial]]. The code for the tutorial can be found in the `examples/tutorial` directory of the Sunstone repo.
+The code for the tutorial can be found in the `examples/tutorial` directory of the Sunstone repo.
 
-[[API index]] section contains detailed information about the different aspects of resources declaration with Sunstone.
+## API Index
+
+Just like a Kubernetes API Reference, Sunstone API Reference is divided into sections that describe
+DSL for the corresponding Kubernetes resources.
+
+## General information
+
+- [[Input and Value files]]
+- [[General syntax]]
+- [[V and R]]
+- [[Declaring resources]]
+- [[Resource initializers]]
+- [[Resource helpers]]
+- [[Scopes]]
+- [[Kubernetes Object Metadata]]
+
+## Pods Template Owners and Pod Specification
+
+- [[Pod Template Owners]]
+- [[Pod Specification|PodSpec]]
+
+## Workloads APIs
+
+- [[Container]]
+- [[CronJob]]
+- [[DaemonSet]]
+- [[Deployment]]
+- [[Job]]
+- [[StatefulSet]]
+
+## Service APIs
+
+- [[Ingress]]
+- [[Service]]
+
+## Config and Storage APIs
+
+- [[ConfigMap]]
+- [[Secret]]
+- [[PersistentVolumeClaim]]
