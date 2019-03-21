@@ -5,7 +5,7 @@ DSL for the corresponding Kubernetes resources.
 
 ## General information
 
-- [[Values, Helpers and Components files]]
+- [[Input and Value files]]
 - [[General syntax]]
 - [[V and R]]
 - [[Declaring resources]]
