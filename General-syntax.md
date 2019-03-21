@@ -1,17 +1,5 @@
 General information about Ruby and its syntax can be found at <https://www.ruby-lang.org/en/documentation/>. Although it is not necessary it's highly recommended to have a basic knowledge of Ruby.
 
-## Nested files and folders
-
-Input directory, passed through the command line, is added to the load path, so you can use `require` to
-load files from nested folders. For example, if you have a folder `inner` in the input directory that contains
-the file `file.rb` you can require it like that:
-
-```ruby
-require 'inner/file'
-```
-
-Content of file `inner/file.rb` will be loaded and evaluated.
-
 ## Naming policy
 
 To conform with the Ruby naming policies most identifiers that come from Kubernetes, such as resource kinds and resource properties, are translated into the __underscore notation__. The following table shows the correspondence between Sunstone and Kubernetes identifiers:
