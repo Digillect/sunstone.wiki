@@ -9,7 +9,7 @@ DSL for the corresponding Kubernetes resources.
 
 ## General information
 
-- [[Input and Value files]]
+- [[Input directory]]
 - [[General syntax]]
 - [[V and R]]
 - [[Declaring resources]]
