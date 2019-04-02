@@ -44,9 +44,9 @@ end
 | subdomain | subdomain | String |
 | termination_grace_period_seconds | terminationGracePeriodSeconds | Integer |
 | tolerations | tolerations | Array of [Toleration](#Toleration) |
-| image_pull_secrets | imagePullSecrets | Array of LocalObjectReference |
-| containers | containers | Array of Containers |
-| init_containers | initContainers | Array of Containers |
+| image_pull_secrets | imagePullSecrets | Array of [[LocalObjectReference]] |
+| containers | containers | Array of [[Container]] |
+| init_containers | initContainers | Array of [[Container]] |
 | volumes | volumes | [[VolumeArray]] |
 
 ### image_pull_secrets
