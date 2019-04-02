@@ -42,3 +42,11 @@ DSL for the corresponding Kubernetes resources.
 - [[ConfigMap]]
 - [[Secret]]
 - [[PersistentVolumeClaim]]
+
+## Cluster API
+
+- [[ClusterRole]]
+- [[ClusterRoleBinding]]
+- [[Role]]
+- [[RoleBinding]]
+- [[ServiceAccount]]
